@@ -1,0 +1,717 @@
+/* ===== 全局重置与复古字体渲染 ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "SimSun", "宋体", "Microsoft YaHei", sans-serif; 
+    font-size: 12px; 
+    color: #000;
+    background-color: #fff;
+    line-height: 1.4;
+    
+    -webkit-font-smoothing: none; 
+    -moz-osx-font-smoothing: grayscale;
+    text-shadow: 0.5px 0.5px 0px rgba(0, 0, 0, 0.3); 
+    image-rendering: pixelated;
+}
+
+/* ===== 链接统一下划线 ===== */
+a {
+    color: #0000cc; 
+    text-decoration: underline; 
+}
+a:hover {
+    color: #ff0000; 
+    text-decoration: underline; 
+}
+
+ul { list-style: none; }
+
+/* ================= 头部区域 ================= */
+.top-banner {
+    display: flex;
+    align-items: flex-end; 
+    justify-content: space-between;
+    max-width: 780px;
+    margin: 10px auto;
+    height: 70px; 
+}
+
+/* 左侧 Logo */
+.logo-area {
+    height: 70px; 
+    display: flex;
+    align-items: flex-end; 
+}
+
+.logo-area img {
+    height: 70px; 
+    width: auto;  
+    display: block;
+}
+
+/* 中间广告图 / 寻人启事 */
+.ad-area {
+    flex: 1;
+    margin: 0 15px;
+    height: 60px; 
+    position: relative; 
+    overflow: hidden; 
+    background-color: #f9f9f9; 
+}
+
+.ad-area .bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    display: block;
+}
+
+.poster-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.1); /* 很淡的遮罩，让字更清楚 */
+}
+
+/* 彩虹炫彩隶书大标题 */
+.rainbow-title {
+    font-family: "LiSu", "隶书", "SimSun", serif; 
+    font-size: 22px; 
+    font-weight: bold;
+    letter-spacing: 4px; 
+    margin-bottom: 2px;
+    
+    background-image: linear-gradient(to right, #ff0000, #ff7f00, #ffff00, #00ff00, #00ffff, #0000ff, #8b00ff);
+    -webkit-background-clip: text; 
+    color: transparent; 
+    
+    /* 删除了 -webkit-text-stroke: 1px #000; */
+    /* 删除了 text-shadow: 1px 1px 0px #000; */
+}
+
+/* 下方小黑字 */
+.poster-text {
+    font-family: "SimHei", "黑体", sans-serif; 
+    font-size: 12px;
+    color: #000;
+    line-height: 1.2;
+    padding: 0 10px;
+    text-align: center;
+    text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.8);
+}
+
+/* ✨ 闪烁动画特效 */
+
+/* 移除小字的闪烁 */
+.blink-text {
+    animation: none; 
+}
+
+/* 让大标题不断地变色闪烁 */
+.blink-rainbow {
+    /* 1秒变一次颜色，step-end 保证颜色是“啪”地一下换掉，而不是渐变 */
+    animation: colorBlink 1s step-end infinite;
+}
+
+/* 定义不断变色的关键帧 */
+@keyframes colorBlink {
+    0%, 100% { 
+        /* 保持原本的彩虹渐变 */
+        background-image: linear-gradient(to right, #ff0000, #ff7f00, #ffff00, #00ff00, #00ffff, #0000ff, #8b00ff);
+        color: transparent;
+    }
+    25% { 
+        /* 变成纯亮黄色 */
+        background-image: none;
+        color: #ffff00;
+    }
+    50% { 
+        /* 变成纯亮红色 */
+        background-image: none;
+        color: #ff0000;
+    }
+    75% { 
+        /* 变成纯青色 */
+        background-image: none;
+        color: #00ffff;
+    }
+}
+
+/* 右侧广告图轮播 */
+.right-ad {
+    width: 150px;
+    height: 60px;
+    border: 1px solid #999;
+    position: relative;
+    overflow: hidden;
+}
+
+.ad-flip {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    animation: fadeSwap 2s infinite;
+}
+
+.ad-second {
+    animation-delay: 1s;
+}
+
+@keyframes fadeSwap {
+    0%, 50% { opacity: 1; }
+    50.1%, 100% { opacity: 0; }
+}
+
+/* ================= 导航栏 ================= */
+.nav-bar {
+    max-width: 780px;
+    margin: 10px auto 0 auto; 
+    display: flex;
+    justify-content: space-between; 
+    align-items: flex-end; 
+    border-bottom: 2px solid #4B527A; 
+}
+
+.nav-tabs-group {
+    display: flex;
+    gap: 2px; 
+}
+
+.nav-tab {
+    display: inline-block;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: bold;
+    border-radius: 5px 5px 0 0; 
+    border: 1px solid #002244; 
+    border-bottom: none; 
+    line-height: 1.4;
+    background-color: #4B527A; 
+    color: #fff;
+    border-top: 1px solid rgba(255,255,255,0.3); 
+    box-shadow: 1.5px 1.5px 0px #1A2035; 
+    text-decoration: none !important; 
+    position: relative; 
+    bottom: -2px; 
+}
+
+.nav-tab:hover {
+    background-color: #5a648f;
+    text-decoration: none !important;
+}
+
+.nav-tab.active {
+    background-color: #823B2E; 
+    color: #fff;
+    border-bottom: 3px solid #823B2E; 
+    padding-bottom: 3px; 
+    bottom: -2px; 
+}
+
+.nav-lang {
+    position: relative;
+    bottom: 0px; 
+    padding-bottom: 3px;
+}
+
+.lang-btn {
+    display: inline-block;
+    background-color: #ffcc00; 
+    color: #000;
+    font-weight: bold;
+    padding: 2px 8px;
+    font-size: 12px;
+    border: 1px solid #000;
+    text-decoration: none !important; 
+}
+
+/* ================= 左中右三栏布局 ================= */
+.container {
+    display: flex;
+    max-width: 780px;
+    margin: 10px auto;
+    align-items: stretch; 
+}
+
+/* 左栏 */
+.sidebar-left { 
+    width: 145px; 
+    flex-shrink: 0; 
+    padding-right: 10px; 
+    border-right: 1px solid #e0e0e0; 
+    display: flex;
+    flex-direction: column;
+}
+
+/* 中栏 */
+.main-center { 
+    flex: 1; 
+    padding-left: 15px; 
+    padding-right: 0; 
+}
+
+/* 右栏 */
+.sidebar-right { 
+    width: 180px; 
+    flex-shrink: 0; 
+    padding-left: 15px; 
+    border-left: none; 
+}
+
+/* ================= 通用模块框 ================= */
+.mod-box {
+    border: 1px solid #ccc;
+    margin-bottom: 10px;
+    background-color: #fff;
+}
+
+.sidebar-left .mod-box {
+    flex: 1; 
+    display: flex;
+    flex-direction: column; 
+}
+
+.sidebar-left .mod-content {
+    flex: 1; 
+}
+
+.mod-title {
+    background-color: #4B527A; 
+    color: #fff;
+    font-weight: bold;
+    text-align: center;
+    padding: 5px 0;
+    font-size: 13px;
+}
+
+.mod-content {
+    padding: 8px;
+    font-size: 12px;
+    line-height: 1.15; 
+}
+
+.more-link { text-align: right; }
+
+/* ================= 左侧栏专属样式 ================= */
+.news-list li {
+    margin-bottom: 4px; 
+    display: flex; 
+    align-items: flex-start;
+    line-height: 1.15; 
+}
+
+.future-gif {
+    width: 16px;
+    height: 16px;
+    margin-right: 5px;
+    margin-top: 1px;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+.news-list li.highlight a {
+    color: #ff0000; 
+    font-weight: bold;
+}
+
+.link-list li { margin-bottom: 3px; }
+
+.news-list-triangle li {
+    margin-bottom: 3px;
+    line-height: 1.15;
+    display: flex; 
+    align-items: flex-start;
+}
+
+.news-list-triangle li::before {
+    content: "▲";
+    font-size: 10px;
+    margin-right: 5px;
+    color: #000;
+    flex-shrink: 0; 
+    margin-top: 2px; 
+}
+
+.news-list-triangle a {
+    text-underline-offset: 2px; 
+}
+
+/* ================= 中栏专属样式 ================= */
+/* ================= 中栏宣传大图 ================= */
+.big-banner {
+    height: 120px;
+    border: 1px solid #999;
+    margin-bottom: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 你的底图 */
+.travel-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* 文字容器：覆盖在图片上方 */
+.travel-text-box {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* 防止影响鼠标点击 */
+}
+
+/* 左侧大字：世外桃源 */
+.travel-text-left {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    font-family: "SimHei", "黑体", sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: #ffff00; /* 亮黄色 */
+    letter-spacing: 2px;
+    transform: rotate(-3deg); /* 故意稍微歪一点，像贴纸 */
+    
+    /* 黑色硬描边和微小的阴影 */
+    text-shadow: 
+        -1px -1px 0 #000,  
+         1px -1px 0 #000,
+        -1px  1px 0 #000,
+         1px  1px 0 #000,
+         3px 3px 5px rgba(0,0,0,0.8);
+}
+
+/* 右侧大字：纯净心灵 */
+.travel-text-right {
+    position: absolute;
+    bottom: 25px;
+    right: 30px;
+    font-family: "SimHei", "黑体", sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: #ffffff; /* 纯白色 */
+    letter-spacing: 2px;
+    transform: rotate(2deg);
+    
+    /* 黑色硬描边 */
+    text-shadow: 
+        -1px -1px 0 #000,  
+         1px -1px 0 #000,
+        -1px  1px 0 #000,
+         1px  1px 0 #000,
+         3px 3px 5px rgba(0,0,0,0.8);
+}
+
+/* 右下角落款 */
+.travel-stamp {
+    position: absolute;
+    bottom: 5px;
+    right: 10px;
+    font-family: "SimSun", "宋体", sans-serif;
+    font-size: 12px;
+    color: #ccc; /* 灰白色，不要太抢戏 */
+    text-shadow: 1px 1px 0 #000;
+}
+
+.search-mod {
+    border: 1px solid #ccc;
+    padding: 8px;
+    margin-bottom: 10px;
+    background-color: #ffe6cc; 
+    display: flex;
+    align-items: center;
+}
+
+.search-title-img {
+    height: 24px;
+    margin-right: 10px;
+}
+
+.search-input { border: 1px solid #999; padding: 2px; margin-right: 5px; width: 100px;}
+.search-select { border: 1px solid #999; padding: 2px; margin-right: 5px; height: 22px;}
+.search-btn { border: 1px solid #999; padding: 2px 10px; cursor: pointer; height: 22px; background: #f0f0f0; }
+
+/* 压缩评价的行距与段距 */
+.review-box .mod-content {
+    padding: 8px 10px; 
+}
+.quote-text {
+    font-style: italic;
+    color: #333;
+    margin-bottom: 2px;
+    line-height: 1.2;
+}
+.quote-author {
+    text-align: right;
+    color: #0000cc; 
+    margin-bottom: 8px;
+}
+
+/* ================= 右栏表单 ================= */
+.login-box { border: 1px solid #ccc; }
+.login-header { background-color: #4B527A; color: #fff; padding: 5px; display: flex; justify-content: space-between; }
+.login-title { font-weight: bold; }
+.register-link { color: #fff; text-decoration: underline; font-size: 11px; }
+.login-content { background-color: #ffffcc; padding: 10px; }
+.form-row { margin-bottom: 6px; }
+.form-row label { display: inline-block; width: 60px; }
+.form-row input[type="text"], .form-row input[type="password"] { border: 1px solid #999; padding: 2px; }
+.radio-row { display: flex; align-items: center; }
+.radio-row label { width: auto; margin-right: 10px; }
+.login-btn { border: 1px solid #333; background-color: #ddd; padding: 2px 15px; cursor: pointer; margin-left: auto; }
+
+/* ================= 服务台区域 ================= */
+.service-desk {
+    max-width: 780px;
+    margin: 15px auto; 
+    border: 1px solid #ccc;
+    background-color: #fff;
+}
+
+.sd-title {
+    background-color: #ffcc66;
+    padding: 6px 10px;
+    font-weight: bold;
+    font-size: 13px;
+    border-bottom: 1px solid #ccc;
+}
+
+.sd-content {
+    padding: 10px;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.sd-content ul {
+    list-style: disc inside; 
+    margin-left: 10px;
+}
+
+/* ================= 底部 ================= */
+.site-footer {
+    max-width: 780px;
+    margin: 20px auto 40px auto;
+    font-size: 12px;
+    border-top: 2px solid #999; 
+    padding-top: 15px;
+}
+
+.footer-links {
+    margin-bottom: 10px;
+    padding: 5px 0;
+}
+
+.float-right { float: right; }
+
+.footer-hr {
+    border: 0;
+    border-top: 1px solid #999;
+    margin: 15px 0;
+}
+
+.copyright {
+    text-align: center;
+    line-height: 1.8;
+    color: #333;
+}
+
+/* ================= 星星 3D 翻转特效 ================= */
+.flip-gif {
+    width: 14px; 
+    height: 14px;
+    margin-right: 5px;
+    margin-top: 1px; 
+    flex-shrink: 0;
+    object-fit: contain; 
+    
+    animation: flip 6s linear infinite !important; 
+    display: inline-block; 
+}
+
+@keyframes flip {
+    0%, 10% { transform: rotateY(0deg); }
+    50% { transform: rotateY(180deg); }
+    60%, 70% { transform: rotateY(180deg); }
+    100% { transform: rotateY(360deg); }
+}
+/* ================= 右下角专家广告 ================= */
+.ready-ad-box {
+    position: relative;
+    border: 1px solid #333; 
+    overflow: hidden;
+    background-color: #0000ff; 
+}
+
+.ready-bg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* 右侧文字容器 */
+.expert-text-box {
+    position: absolute;
+    top: 12px;  
+    right: 0;
+    width: 60%; /* 收窄一点，避免压到人脸 */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* 标题：专家在线 */
+.expert-title {
+    font-family: "SimHei", "黑体", sans-serif;
+    font-size: 15px; /* 【改小了】 */
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+    white-space: nowrap; 
+    
+    background-image: linear-gradient(to right, #ff0000, #ff7f00, #ffff00, #00ff00, #00ffff, #0000ff, #8b00ff);
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: expertBlink 1.2s step-end infinite;
+}
+
+/* 副标题 */
+.expert-sub {
+    font-family: "SimHei", "黑体", sans-serif;
+    font-size: 11px; /* 【改小了】 */
+    color: #fff; 
+    font-weight: bold;
+    margin-bottom: 8px;
+    white-space: nowrap; 
+}
+
+/* 两行黄白闪烁字 */
+.expert-flash {
+    font-family: "SimHei", "黑体", sans-serif;
+    font-size: 12px; /* 【改小了】 */
+    font-weight: bold;
+    letter-spacing: 2px; /* 【字距减小】防止溢出 */
+    margin-bottom: 2px;
+    white-space: nowrap;
+    animation: yellowWhiteBlink 1s step-end infinite; 
+}
+
+/* 动画关键帧保持不变 */
+@keyframes yellowWhiteBlink {
+    0%, 100% { color: #ffff00; } 
+    50% { color: #ffffff; } 
+}
+
+@keyframes expertBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; } 
+}
+/* =======================================================
+   手机端适配（屏幕宽度小于 800px 时触发）
+   ======================================================= */
+@media screen and (max-width: 800px) {
+    
+    /* 1. 解除网页最大宽度限制，让所有宽度自适应 */
+    .top-banner, .nav-bar, .container, .service-desk, .site-footer {
+        max-width: 100%;
+        padding: 0 10px; /* 两边留一点空隙 */
+        margin: 10px auto;
+        box-sizing: border-box;
+    }
+
+    /* 2. 字体稍微调大一点点，不然手机上看着费眼 */
+    body {
+        font-size: 14px; 
+    }
+
+    /* 3. 头部三个元素（Logo、寻人启事、轮播图）：变成竖排 */
+    .top-banner {
+        flex-direction: column;
+        height: auto; /* 取消固定高度 */
+        gap: 10px;
+    }
+    .logo-area img {
+        height: 60px; /* Logo 小一点 */
+    }
+    .ad-area {
+        width: 100%; /* 寻人启事占满全宽 */
+        height: 80px; /* 稍微变高一点，防止字溢出 */
+        margin: 0;
+    }
+    .right-ad {
+        width: 100%; /* 轮播图占满全宽 */
+        height: 80px;
+        margin-top: 10px;
+    }
+
+    /* 4. 导航栏：变成可以左右滑动的横条 */
+    .nav-bar {
+        overflow-x: auto; /* 允许横向滑动 */
+        white-space: nowrap;
+        padding-bottom: 5px;
+    }
+    .nav-tabs-group {
+        gap: 1px;
+    }
+    .nav-tab {
+        padding: 4px 8px;
+        font-size: 12px;
+    }
+    .nav-lang {
+        display: none; /* 手机上先把 English 藏起来省空间 */
+    }
+
+    /* 5. 核心！左中右三栏，在手机上变成上下堆叠 */
+    .container {
+        flex-direction: column; /* 变成垂直排列 */
+        gap: 10px;
+    }
+    .sidebar-left, .main-center, .sidebar-right {
+        width: 100% !important; /* 全部占满屏幕宽度 */
+        padding: 0 !important;
+        border: none !important; /* 去掉左栏右边那条竖线 */
+    }
+
+    /* 6. 左栏的固定高度解除，不然手机上一拉会拉太长 */
+    .sidebar-left {
+        display: block; 
+    }
+    .sidebar-left .mod-box {
+        flex: none;
+        margin-bottom: 10px;
+    }
+
+    /* 7. 搜索框模块：允许换行 */
+    .search-mod {
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+    .search-input {
+        width: 60%; /* 输入框变宽 */
+    }
+
+    /* 8. 底部区域调整 */
+    .service-desk {
+        margin: 10px;
+    }
+    .copyright {
+        line-height: 2;
+    }
+}
