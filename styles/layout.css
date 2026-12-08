@@ -624,14 +624,13 @@ ul { list-style: none; }
     50% { opacity: 0; } 
 }
 /* =======================================================
-   手机端适配（屏幕宽度小于 800px 时触发）
+   手机端适配（强制压扁拉宽，极致的复古失真感）
    ======================================================= */
 @media screen and (max-width: 800px) {
     
-    /* 解除大框架限制 */
     .top-banner, .nav-bar, .container, .service-desk, .site-footer {
         max-width: 100%;
-        padding: 0 5px; /* 左右缝隙再缩小一点 */
+        padding: 0 5px; 
         margin: 10px auto;
         box-sizing: border-box;
     }
@@ -641,56 +640,64 @@ ul { list-style: none; }
     }
 
     /* ==========================================
-       头部三剑客：强行一行，全部压缩！
+       头部三剑客：不管比例，强行压扁
        ========================================== */
     .top-banner {
         display: flex;
-        flex-direction: row; /* 坚决不换行 */
-        height: 45px; /* 高度砍到 45px */
+        flex-direction: row; 
+        height: 45px; /* 锁死高度 */
         align-items: center;
         justify-content: space-between;
-        gap: 3px; /* 元素之间只留 3px 的缝隙 */
+        gap: 4px; 
         overflow: hidden;
     }
 
-    /* 1. Logo 极度压缩 */
+    /* 1. Logo 强制压扁 */
     .logo-area {
-        height: 30px;
-        flex-shrink: 0;
+        width: 25%; /* 固定宽度 */
+        height: 40px;
+        display: flex;
+        align-items: center;
     }
     .logo-area img {
-        height: 30px; 
-        width: auto;
+        width: 100%;
+        height: 100%; /* 强行撑满高度，破坏比例 */
+        object-fit: fill; /* 核心魔法：不管比例，强行拉伸填满！ */
     }
 
-    /* 2. 寻人启事占据中间 */
+    /* 2. 寻人启事强制拉伸 */
     .ad-area {
         flex: 1;
         margin: 0;
         height: 40px; 
-        min-width: 0; /* 允许被极限挤压 */
+        min-width: 0; 
+    }
+    .ad-area .bg-img {
+        object-fit: fill; /* 同样强行拉伸底图 */
     }
     .rainbow-title {
-        font-size: 12px; /* 标题变小 */
-        letter-spacing: 1px;
+        font-size: 13px; 
+        margin-bottom: 0;
     }
     .poster-text {
-        font-size: 8px; /* 小字变小 */
+        font-size: 9px; 
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
     }
 
-    /* 3. 右侧轮播图也露出来 */
+    /* 3. 右侧轮播图强制压扁 */
     .right-ad {
-        width: 70px; /* 强行限制宽度 */
+        width: 20%; /* 固定占 20% */
         height: 40px;
-        flex-shrink: 0;
         display: block;
+    }
+    .ad-flip {
+        object-fit: fill; /* 强行拉伸图片 */
     }
 
     /* ==========================================
-       导航栏：可以左右滑动
+       导航栏
        ========================================== */
     .nav-bar {
         overflow-x: auto; 
@@ -707,7 +714,7 @@ ul { list-style: none; }
     }
 
     /* ==========================================
-       主体三栏堆叠
+       主体堆叠
        ========================================== */
     .container {
         flex-direction: column; 
@@ -729,29 +736,50 @@ ul { list-style: none; }
     /* ==========================================
        广告和搜索框
        ========================================== */
-    /* 你说的“三十九虫”模块（世外桃源），高度砍半 */
     .big-banner {
-        height: 65px; /* 高度压缩到 65px */
+        height: 65px; 
         width: 100%;
         margin: 0 auto 10px auto;
     }
+    .travel-bg {
+        object-fit: fill; /* 世外桃源底图也强行拉宽压扁 */
+    }
     .travel-text-left, .travel-text-right {
-        font-size: 14px; /* 字变小 */
+        font-size: 14px; 
         top: 10px; left: 10px;
         bottom: 10px; right: 10px;
     }
-    .travel-stamp {
-        font-size: 8px;
-    }
-
-    /* 专家广告 */
+    
+    /* ==========================================
+       三尸九虫：字体放大，底图强行拉宽
+       ========================================== */
     .ready-ad-box {
         width: 100%;
         margin: 0 auto;
+        height: 120px; /* 控制总高度，防止太高 */
     }
     .ready-bg {
-        object-fit: cover; /* 防止太高 */
-        max-height: 120px; 
+        width: 100%;
+        height: 100%;
+        object-fit: fill; /* 强行拉宽，人脸会变胖，更有复古感 */
+    }
+    .expert-text-box {
+        width: 65%; /* 增加文字区宽度 */
+        top: 15px;
+    }
+    .expert-title {
+        font-size: 20px; /* 【放大】专家在线 */
+        letter-spacing: 2px;
+        margin-bottom: 10px;
+    }
+    .expert-sub {
+        font-size: 14px; /* 【放大】教你除三尸去九虫 */
+        margin-bottom: 15px;
+    }
+    .expert-flash {
+        font-size: 16px; /* 【放大】养生智慧 */
+        letter-spacing: 4px; /* 拉开字距，更霸气 */
+        margin-bottom: 6px;
     }
 
     /* 搜索框 */
@@ -763,7 +791,7 @@ ul { list-style: none; }
         width: 45%; 
     }
 
-    /* 服务台底部 */
+    /* 底部 */
     .service-desk {
         margin: 10px;
     }
