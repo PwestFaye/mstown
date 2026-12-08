@@ -628,68 +628,108 @@ ul { list-style: none; }
    ======================================================= */
 @media screen and (max-width: 800px) {
     
-    /* 1. 解除网页最大宽度限制，让所有宽度自适应 */
+    /* 1. 解除网页最大宽度限制 */
     .top-banner, .nav-bar, .container, .service-desk, .site-footer {
         max-width: 100%;
-        padding: 0 10px; /* 两边留一点空隙 */
+        padding: 0 10px; 
         margin: 10px auto;
         box-sizing: border-box;
     }
 
-    /* 2. 字体稍微调大一点点，不然手机上看着费眼 */
+    /* 字体稍微调大，手机看着舒服 */
     body {
         font-size: 14px; 
     }
 
-    /* 3. 头部三个元素（Logo、寻人启事、轮播图）：变成竖排 */
+    /* ==========================================
+       2. 头部三剑客：各自缩小，不再撑爆屏幕
+       ========================================== */
     .top-banner {
         flex-direction: column;
-        height: auto; /* 取消固定高度 */
-        gap: 10px;
-    }
-    .logo-area img {
-        height: 60px; /* Logo 小一点 */
-    }
-    .ad-area {
-        width: 100%; /* 寻人启事占满全宽 */
-        height: 80px; /* 稍微变高一点，防止字溢出 */
-        margin: 0;
-    }
-    .right-ad {
-        width: 100%; /* 轮播图占满全宽 */
-        height: 80px;
-        margin-top: 10px;
+        height: auto; 
+        gap: 15px;
+        align-items: center; /* 全部居中 */
     }
 
-    /* 4. 导航栏：变成可以左右滑动的横条 */
+    /* Logo 固定高度，不撑满屏幕 */
+    .logo-area {
+        height: auto;
+    }
+    .logo-area img {
+        height: 50px; 
+        width: auto;
+    }
+
+    /* 寻人启事：限制最大宽度 */
+    .ad-area {
+        width: 90%; /* 不要占满，两边留点缝 */
+        max-width: 400px;
+        height: 70px; /* 固定高度 */
+        margin: 0 auto;
+    }
+    .rainbow-title {
+        font-size: 18px; /* 文字缩小 */
+    }
+    .poster-text {
+        font-size: 10px; /* 小字缩小 */
+    }
+
+    /* 右侧轮播广告：变小变窄 */
+    .right-ad {
+        width: 90%;
+        max-width: 300px;
+        height: 60px;
+        margin: 0 auto;
+    }
+
+    /* 核心大广告（世外桃源）变小 */
+    .big-banner {
+        height: 100px; /* 原本 120，变小一点 */
+        width: 95%;
+        margin: 0 auto 10px auto;
+    }
+    .travel-text-left, .travel-text-right {
+        font-size: 20px; /* 大字缩小 */
+    }
+
+    /* 右下角专家图变小 */
+    .ready-ad-box {
+        width: 90%;
+        max-width: 300px;
+        margin: 0 auto;
+    }
+
+    /* ==========================================
+       3. 导航栏：可以左右滑动
+       ========================================== */
     .nav-bar {
-        overflow-x: auto; /* 允许横向滑动 */
+        overflow-x: auto; 
         white-space: nowrap;
         padding-bottom: 5px;
-    }
-    .nav-tabs-group {
-        gap: 1px;
+        justify-content: flex-start;
     }
     .nav-tab {
         padding: 4px 8px;
         font-size: 12px;
     }
     .nav-lang {
-        display: none; /* 手机上先把 English 藏起来省空间 */
+        display: none; 
     }
 
-    /* 5. 核心！左中右三栏，在手机上变成上下堆叠 */
+    /* ==========================================
+       4. 左中右三栏，在手机上变成上下堆叠
+       ========================================== */
     .container {
-        flex-direction: column; /* 变成垂直排列 */
-        gap: 10px;
+        flex-direction: column; 
+        gap: 15px;
     }
     .sidebar-left, .main-center, .sidebar-right {
-        width: 100% !important; /* 全部占满屏幕宽度 */
+        width: 100% !important; 
         padding: 0 !important;
-        border: none !important; /* 去掉左栏右边那条竖线 */
+        border: none !important; 
     }
 
-    /* 6. 左栏的固定高度解除，不然手机上一拉会拉太长 */
+    /* 消除左栏固定高度，避免手机上一拉到底太长 */
     .sidebar-left {
         display: block; 
     }
@@ -698,20 +738,23 @@ ul { list-style: none; }
         margin-bottom: 10px;
     }
 
-    /* 7. 搜索框模块：允许换行 */
+    /* 搜索框：输入框变小一点 */
     .search-mod {
         flex-wrap: wrap;
         gap: 5px;
     }
     .search-input {
-        width: 60%; /* 输入框变宽 */
+        width: 50%; 
     }
 
-    /* 8. 底部区域调整 */
+    /* ==========================================
+       5. 底部调整
+       ========================================== */
     .service-desk {
         margin: 10px;
     }
     .copyright {
         line-height: 2;
+        font-size: 10px;
     }
 }
