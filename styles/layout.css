@@ -628,63 +628,69 @@ ul { list-style: none; }
    ======================================================= */
 @media screen and (max-width: 800px) {
     
-    /* 1. 解除宽度限制 */
+    /* 解除大框架限制 */
     .top-banner, .nav-bar, .container, .service-desk, .site-footer {
         max-width: 100%;
-        padding: 0 10px; 
+        padding: 0 5px; /* 左右缝隙再缩小一点 */
         margin: 10px auto;
         box-sizing: border-box;
     }
 
     body {
-        font-size: 14px; 
+        font-size: 13px; 
     }
 
     /* ==========================================
-       2. 头部强制挤在一行
+       头部三剑客：强行一行，全部压缩！
        ========================================== */
     .top-banner {
-        flex-direction: row; /* 不换行，强行一行 */
-        height: 60px; /* 强行锁死高度 */
+        display: flex;
+        flex-direction: row; /* 坚决不换行 */
+        height: 45px; /* 高度砍到 45px */
         align-items: center;
-        gap: 5px; /* 元素间距极小 */
+        justify-content: space-between;
+        gap: 3px; /* 元素之间只留 3px 的缝隙 */
         overflow: hidden;
     }
 
-    /* Logo 缩到最小 */
+    /* 1. Logo 极度压缩 */
     .logo-area {
-        height: 40px;
-        flex-shrink: 0; /* 防止被挤扁 */
+        height: 30px;
+        flex-shrink: 0;
     }
     .logo-area img {
-        height: 40px; 
+        height: 30px; 
         width: auto;
     }
 
-    /* 寻人启事占据中间剩余空间 */
+    /* 2. 寻人启事占据中间 */
     .ad-area {
         flex: 1;
         margin: 0;
-        height: 50px; 
-        min-width: 0; /* 允许被挤压 */
+        height: 40px; 
+        min-width: 0; /* 允许被极限挤压 */
     }
     .rainbow-title {
-        font-size: 14px; /* 字缩小 */
+        font-size: 12px; /* 标题变小 */
+        letter-spacing: 1px;
     }
     .poster-text {
-        font-size: 9px; /* 字缩小 */
+        font-size: 8px; /* 小字变小 */
         white-space: nowrap;
         overflow: hidden;
-        text-overflow: ellipsis; /* 放不下就显示省略号 */
+        text-overflow: ellipsis;
     }
 
-    /* 右侧轮播图直接隐藏，因为一行真的放不下三张图了 */
+    /* 3. 右侧轮播图也露出来 */
     .right-ad {
-        display: none; 
+        width: 70px; /* 强行限制宽度 */
+        height: 40px;
+        flex-shrink: 0;
+        display: block;
     }
 
     /* ==========================================
-       3. 导航栏：左右滑动
+       导航栏：可以左右滑动
        ========================================== */
     .nav-bar {
         overflow-x: auto; 
@@ -693,7 +699,7 @@ ul { list-style: none; }
         justify-content: flex-start;
     }
     .nav-tab {
-        padding: 4px 8px;
+        padding: 4px 6px;
         font-size: 12px;
     }
     .nav-lang {
@@ -701,18 +707,17 @@ ul { list-style: none; }
     }
 
     /* ==========================================
-       4. 主体三栏堆叠
+       主体三栏堆叠
        ========================================== */
     .container {
         flex-direction: column; 
-        gap: 15px;
+        gap: 10px;
     }
     .sidebar-left, .main-center, .sidebar-right {
         width: 100% !important; 
         padding: 0 !important;
         border: none !important; 
     }
-
     .sidebar-left {
         display: block; 
     }
@@ -722,43 +727,48 @@ ul { list-style: none; }
     }
 
     /* ==========================================
-       5. 广告和搜索框缩小
+       广告和搜索框
        ========================================== */
+    /* 你说的“三十九虫”模块（世外桃源），高度砍半 */
     .big-banner {
-        height: 80px; /* 变小 */
+        height: 65px; /* 高度压缩到 65px */
         width: 100%;
         margin: 0 auto 10px auto;
     }
     .travel-text-left, .travel-text-right {
-        font-size: 18px; 
-        top: 15px; left: 15px;
-        bottom: 15px; right: 15px;
+        font-size: 14px; /* 字变小 */
+        top: 10px; left: 10px;
+        bottom: 10px; right: 10px;
     }
     .travel-stamp {
-        font-size: 10px;
+        font-size: 8px;
     }
 
+    /* 专家广告 */
     .ready-ad-box {
         width: 100%;
         margin: 0 auto;
     }
+    .ready-bg {
+        object-fit: cover; /* 防止太高 */
+        max-height: 120px; 
+    }
 
+    /* 搜索框 */
     .search-mod {
         flex-wrap: wrap;
         gap: 5px;
     }
     .search-input {
-        width: 50%; 
+        width: 45%; 
     }
 
-    /* ==========================================
-       6. 底部
-       ========================================== */
+    /* 服务台底部 */
     .service-desk {
         margin: 10px;
     }
     .copyright {
-        line-height: 2;
+        line-height: 1.8;
         font-size: 10px;
     }
 }
