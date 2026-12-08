@@ -623,3 +623,95 @@ ul { list-style: none; }
     0%, 100% { opacity: 1; }
     50% { opacity: 0; } 
 }
+/* =======================================================
+   手机端适配（屏幕宽度小于 800px 时触发）
+   ======================================================= */
+@media screen and (max-width: 800px) {
+    
+    /* 1. 解除网页最大宽度限制，让所有宽度自适应 */
+    .top-banner, .nav-bar, .container, .service-desk, .site-footer {
+        max-width: 100%;
+        padding: 0 10px; /* 两边留一点空隙 */
+        margin: 10px auto;
+        box-sizing: border-box;
+    }
+
+    /* 2. 字体稍微调大一点点，不然手机上看着费眼 */
+    body {
+        font-size: 14px; 
+    }
+
+    /* 3. 头部三个元素（Logo、寻人启事、轮播图）：变成竖排 */
+    .top-banner {
+        flex-direction: column;
+        height: auto; /* 取消固定高度 */
+        gap: 10px;
+    }
+    .logo-area img {
+        height: 60px; /* Logo 小一点 */
+    }
+    .ad-area {
+        width: 100%; /* 寻人启事占满全宽 */
+        height: 80px; /* 稍微变高一点，防止字溢出 */
+        margin: 0;
+    }
+    .right-ad {
+        width: 100%; /* 轮播图占满全宽 */
+        height: 80px;
+        margin-top: 10px;
+    }
+
+    /* 4. 导航栏：变成可以左右滑动的横条 */
+    .nav-bar {
+        overflow-x: auto; /* 允许横向滑动 */
+        white-space: nowrap;
+        padding-bottom: 5px;
+    }
+    .nav-tabs-group {
+        gap: 1px;
+    }
+    .nav-tab {
+        padding: 4px 8px;
+        font-size: 12px;
+    }
+    .nav-lang {
+        display: none; /* 手机上先把 English 藏起来省空间 */
+    }
+
+    /* 5. 核心！左中右三栏，在手机上变成上下堆叠 */
+    .container {
+        flex-direction: column; /* 变成垂直排列 */
+        gap: 10px;
+    }
+    .sidebar-left, .main-center, .sidebar-right {
+        width: 100% !important; /* 全部占满屏幕宽度 */
+        padding: 0 !important;
+        border: none !important; /* 去掉左栏右边那条竖线 */
+    }
+
+    /* 6. 左栏的固定高度解除，不然手机上一拉会拉太长 */
+    .sidebar-left {
+        display: block; 
+    }
+    .sidebar-left .mod-box {
+        flex: none;
+        margin-bottom: 10px;
+    }
+
+    /* 7. 搜索框模块：允许换行 */
+    .search-mod {
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+    .search-input {
+        width: 60%; /* 输入框变宽 */
+    }
+
+    /* 8. 底部区域调整 */
+    .service-desk {
+        margin: 10px;
+    }
+    .copyright {
+        line-height: 2;
+    }
+}
