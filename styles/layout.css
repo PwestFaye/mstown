@@ -628,7 +628,7 @@ ul { list-style: none; }
    ======================================================= */
 @media screen and (max-width: 800px) {
     
-    /* 1. 解除网页最大宽度限制 */
+    /* 1. 解除宽度限制 */
     .top-banner, .nav-bar, .container, .service-desk, .site-footer {
         max-width: 100%;
         padding: 0 10px; 
@@ -636,71 +636,55 @@ ul { list-style: none; }
         box-sizing: border-box;
     }
 
-    /* 字体稍微调大，手机看着舒服 */
     body {
         font-size: 14px; 
     }
 
     /* ==========================================
-       2. 头部三剑客：各自缩小，不再撑爆屏幕
+       2. 头部强制挤在一行
        ========================================== */
     .top-banner {
-        flex-direction: column;
-        height: auto; 
-        gap: 15px;
-        align-items: center; /* 全部居中 */
+        flex-direction: row; /* 不换行，强行一行 */
+        height: 60px; /* 强行锁死高度 */
+        align-items: center;
+        gap: 5px; /* 元素间距极小 */
+        overflow: hidden;
     }
 
-    /* Logo 固定高度，不撑满屏幕 */
+    /* Logo 缩到最小 */
     .logo-area {
-        height: auto;
+        height: 40px;
+        flex-shrink: 0; /* 防止被挤扁 */
     }
     .logo-area img {
-        height: 50px; 
+        height: 40px; 
         width: auto;
     }
 
-    /* 寻人启事：限制最大宽度 */
+    /* 寻人启事占据中间剩余空间 */
     .ad-area {
-        width: 90%; /* 不要占满，两边留点缝 */
-        max-width: 400px;
-        height: 70px; /* 固定高度 */
-        margin: 0 auto;
+        flex: 1;
+        margin: 0;
+        height: 50px; 
+        min-width: 0; /* 允许被挤压 */
     }
     .rainbow-title {
-        font-size: 18px; /* 文字缩小 */
+        font-size: 14px; /* 字缩小 */
     }
     .poster-text {
-        font-size: 10px; /* 小字缩小 */
+        font-size: 9px; /* 字缩小 */
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis; /* 放不下就显示省略号 */
     }
 
-    /* 右侧轮播广告：变小变窄 */
+    /* 右侧轮播图直接隐藏，因为一行真的放不下三张图了 */
     .right-ad {
-        width: 90%;
-        max-width: 300px;
-        height: 60px;
-        margin: 0 auto;
-    }
-
-    /* 核心大广告（世外桃源）变小 */
-    .big-banner {
-        height: 100px; /* 原本 120，变小一点 */
-        width: 95%;
-        margin: 0 auto 10px auto;
-    }
-    .travel-text-left, .travel-text-right {
-        font-size: 20px; /* 大字缩小 */
-    }
-
-    /* 右下角专家图变小 */
-    .ready-ad-box {
-        width: 90%;
-        max-width: 300px;
-        margin: 0 auto;
+        display: none; 
     }
 
     /* ==========================================
-       3. 导航栏：可以左右滑动
+       3. 导航栏：左右滑动
        ========================================== */
     .nav-bar {
         overflow-x: auto; 
@@ -717,7 +701,7 @@ ul { list-style: none; }
     }
 
     /* ==========================================
-       4. 左中右三栏，在手机上变成上下堆叠
+       4. 主体三栏堆叠
        ========================================== */
     .container {
         flex-direction: column; 
@@ -729,7 +713,6 @@ ul { list-style: none; }
         border: none !important; 
     }
 
-    /* 消除左栏固定高度，避免手机上一拉到底太长 */
     .sidebar-left {
         display: block; 
     }
@@ -738,7 +721,28 @@ ul { list-style: none; }
         margin-bottom: 10px;
     }
 
-    /* 搜索框：输入框变小一点 */
+    /* ==========================================
+       5. 广告和搜索框缩小
+       ========================================== */
+    .big-banner {
+        height: 80px; /* 变小 */
+        width: 100%;
+        margin: 0 auto 10px auto;
+    }
+    .travel-text-left, .travel-text-right {
+        font-size: 18px; 
+        top: 15px; left: 15px;
+        bottom: 15px; right: 15px;
+    }
+    .travel-stamp {
+        font-size: 10px;
+    }
+
+    .ready-ad-box {
+        width: 100%;
+        margin: 0 auto;
+    }
+
     .search-mod {
         flex-wrap: wrap;
         gap: 5px;
@@ -748,7 +752,7 @@ ul { list-style: none; }
     }
 
     /* ==========================================
-       5. 底部调整
+       6. 底部
        ========================================== */
     .service-desk {
         margin: 10px;
